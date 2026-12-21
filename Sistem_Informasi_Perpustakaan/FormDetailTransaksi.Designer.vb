@@ -278,7 +278,7 @@ Partial Class FormDetailTransaksi
         btnReset.Name = "btnReset"
         btnReset.Size = New Size(144, 36)
         btnReset.TabIndex = 17
-        btnReset.Text = "Reset"
+        btnReset.Text = " Update"
         btnReset.UseVisualStyleBackColor = False
         ' 
         ' dgvDetailTransaksi

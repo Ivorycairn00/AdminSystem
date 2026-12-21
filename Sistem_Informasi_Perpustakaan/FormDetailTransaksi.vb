@@ -19,12 +19,49 @@ Public Class FormDetailTransaksi
         End Try
     End Sub
 
+    Private Sub isiComboBoxNamaPeminjam()
+        Try
+            Dim conn As MySqlConnection = Koneksi.GetConnection()
+            Dim da As New MySqlDataAdapter("SELECT id_anggota, nama FROM anggota", conn)
+            Dim table As New DataTable()
+            da.Fill(table)
+            cmbNamaPeminjam.DataSource = table
+            cmbNamaPeminjam.DisplayMember = "nama"
+            cmbNamaPeminjam.ValueMember = "id_anggota"
+            cmbNamaPeminjam.SelectedIndex = -1
+        Catch ex As Exception
+            MessageBox.Show("Gagal mengisi ComboBox: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        Finally
+            Koneksi.TutupKoneksi()
+        End Try
+    End Sub
+
+    Private Sub comboBoxBuku()
+        Try
+            Dim conn As MySqlConnection = Koneksi.GetConnection()
+            Dim da As New MySqlDataAdapter("SELECT id_buku, judul FROM buku", conn)
+            Dim table As New DataTable()
+            da.Fill(table)
+            cmbPilihBuku.DataSource = table
+            cmbPilihBuku.DisplayMember = "judul"
+            cmbPilihBuku.ValueMember = "id_buku"
+            cmbPilihBuku.SelectedIndex = -1
+        Catch ex As Exception
+            MessageBox.Show("Gagal mengisi ComboBox: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        Finally
+            Koneksi.TutupKoneksi()
+        End Try
+    End Sub
+
     Private Sub FormDetailTransaksi_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         showDataTransaksi()
+        isiComboBoxNamaPeminjam()
+        comboBoxBuku()
     End Sub
     Private Sub btnDashboard_Click(sender As Object, e As EventArgs) Handles btnDashboard.Click
         lune = True
         Form1.Show()
+        Form1.TampilkanData()
         Me.Close()
     End Sub
 
@@ -43,8 +80,53 @@ Public Class FormDetailTransaksi
     Private Sub FormDetailTransaksi_FormClosing(sender As Object, e As FormClosingEventArgs) Handles Me.FormClosing
         If e.CloseReason = CloseReason.UserClosing AndAlso Not lune Then
             Form1.Show()
+            Form1.TampilkanData()
         End If
     End Sub
 
+    Private Sub btnSimpanPeminjaman_Click(sender As Object, e As EventArgs) Handles btnSimpanPeminjaman.Click
+        If cmbNamaPeminjam.SelectedIndex = -1 OrElse cmbPilihBuku.SelectedIndex = -1 Then
+            MessageBox.Show("Silakan pilih nama peminjam dan buku.", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            Return
+        End If
 
+        Try
+            Dim conn As MySqlConnection = Koneksi.GetConnection()
+            Dim cekStok As String = "SELECT jumlah_stok FROM buku WHERE id_buku = @id_buku"
+            Using cmd As New MySqlCommand(cekStok, conn)
+                cmd.Parameters.AddWithValue("@id_buku", cmbPilihBuku.SelectedValue)
+                Dim stok As Integer = Convert.ToInt32(cmd.ExecuteScalar())
+                If stok <= 0 Then
+                    MessageBox.Show("Stok buku ini habis.", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                    Return
+                End If
+            End Using
+
+            Dim query As String = "INSERT INTO detail_transaksi (id_anggota, id_buku, tanggal_peminjaman, tanggal_pengembalian) VALUES (@id_anggota, @id_buku, @tanggal_pinjam, @tanggal_kembali)"
+
+            Using cmd As New MySqlCommand(query, conn)
+                cmd.Parameters.AddWithValue("@id_anggota", cmbNamaPeminjam.SelectedValue)
+                cmd.Parameters.AddWithValue("@id_buku", cmbPilihBuku.SelectedValue)
+                cmd.Parameters.AddWithValue("@tanggal_pinjam", dtpTanggalPeminjaman.Value.ToString("yyyy-MM-dd"))
+                cmd.Parameters.AddWithValue("@tanggal_kembali", dtpTanggalPengembalian.Value.ToString("yyyy-MM-dd"))
+                cmd.ExecuteNonQuery()
+            End Using
+
+            Dim updateStok As String = "UPDATE buku SET jumlah_stok = jumlah_stok - 1 WHERE id_buku = @id_buku"
+            Using cmd As New MySqlCommand(updateStok, conn)
+                cmd.Parameters.AddWithValue("@id_buku", cmbPilihBuku.SelectedValue)
+                cmd.ExecuteNonQuery()
+            End Using
+
+            MessageBox.Show("Data peminjaman berhasil disimpan.", "Informasi", MessageBoxButtons.OK, MessageBoxIcon.Information)
+
+            cmbNamaPeminjam.SelectedIndex = -1
+            cmbPilihBuku.SelectedIndex = -1
+            showDataTransaksi()
+        Catch ex As Exception
+            MessageBox.Show("Terjadi kesalahan: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        Finally
+            Koneksi.TutupKoneksi()
+        End Try
+    End Sub
 End Class
