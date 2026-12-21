@@ -29,14 +29,9 @@ Partial Class FormDataPeminjam
         btnDashboard = New Button()
         lblLibrarySystem = New Label()
         lblJudulPeminjam = New Label()
-        Button1 = New Button()
+        btnTmbhUpPeminjam = New Button()
         dgvDataPeminjam = New DataGridView()
-        NamaPeminjam = New DataGridViewTextBoxColumn()
-        NoTelepon = New DataGridViewTextBoxColumn()
-        Alamat = New DataGridViewTextBoxColumn()
-        JenisKelamin = New DataGridViewTextBoxColumn()
-        ProgramStudi = New DataGridViewTextBoxColumn()
-        Aksi = New DataGridViewTextBoxColumn()
+        btnDeletePeminjam = New Button()
         PanelSidebar.SuspendLayout()
         CType(dgvDataPeminjam, ComponentModel.ISupportInitialize).BeginInit()
         SuspendLayout()
@@ -51,8 +46,9 @@ Partial Class FormDataPeminjam
         PanelSidebar.Controls.Add(lblLibrarySystem)
         PanelSidebar.Dock = DockStyle.Left
         PanelSidebar.Location = New Point(0, 0)
+        PanelSidebar.Margin = New Padding(2)
         PanelSidebar.Name = "PanelSidebar"
-        PanelSidebar.Size = New Size(250, 644)
+        PanelSidebar.Size = New Size(200, 515)
         PanelSidebar.TabIndex = 2
         ' 
         ' btnDetailTransaksi
@@ -61,9 +57,10 @@ Partial Class FormDataPeminjam
         btnDetailTransaksi.FlatStyle = FlatStyle.Flat
         btnDetailTransaksi.Font = New Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         btnDetailTransaksi.ForeColor = Color.FromArgb(CByte(49), CByte(84), CByte(119))
-        btnDetailTransaksi.Location = New Point(21, 432)
+        btnDetailTransaksi.Location = New Point(17, 346)
+        btnDetailTransaksi.Margin = New Padding(2)
         btnDetailTransaksi.Name = "btnDetailTransaksi"
-        btnDetailTransaksi.Size = New Size(210, 45)
+        btnDetailTransaksi.Size = New Size(168, 36)
         btnDetailTransaksi.TabIndex = 4
         btnDetailTransaksi.Text = "Detail Transaksi"
         btnDetailTransaksi.UseVisualStyleBackColor = False
@@ -74,9 +71,10 @@ Partial Class FormDataPeminjam
         btnDataPeminjam.FlatStyle = FlatStyle.Flat
         btnDataPeminjam.Font = New Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         btnDataPeminjam.ForeColor = Color.FromArgb(CByte(49), CByte(84), CByte(119))
-        btnDataPeminjam.Location = New Point(21, 332)
+        btnDataPeminjam.Location = New Point(17, 266)
+        btnDataPeminjam.Margin = New Padding(2)
         btnDataPeminjam.Name = "btnDataPeminjam"
-        btnDataPeminjam.Size = New Size(210, 45)
+        btnDataPeminjam.Size = New Size(168, 36)
         btnDataPeminjam.TabIndex = 3
         btnDataPeminjam.Text = "Data Peminjam "
         btnDataPeminjam.UseVisualStyleBackColor = False
@@ -87,9 +85,10 @@ Partial Class FormDataPeminjam
         btnDataBuku.FlatStyle = FlatStyle.Flat
         btnDataBuku.Font = New Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         btnDataBuku.ForeColor = Color.FromArgb(CByte(49), CByte(84), CByte(119))
-        btnDataBuku.Location = New Point(21, 240)
+        btnDataBuku.Location = New Point(17, 192)
+        btnDataBuku.Margin = New Padding(2)
         btnDataBuku.Name = "btnDataBuku"
-        btnDataBuku.Size = New Size(210, 45)
+        btnDataBuku.Size = New Size(168, 36)
         btnDataBuku.TabIndex = 2
         btnDataBuku.Text = "Data Buku"
         btnDataBuku.UseVisualStyleBackColor = False
@@ -100,9 +99,10 @@ Partial Class FormDataPeminjam
         btnDashboard.FlatStyle = FlatStyle.Flat
         btnDashboard.Font = New Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         btnDashboard.ForeColor = Color.FromArgb(CByte(49), CByte(84), CByte(119))
-        btnDashboard.Location = New Point(21, 151)
+        btnDashboard.Location = New Point(17, 121)
+        btnDashboard.Margin = New Padding(2)
         btnDashboard.Name = "btnDashboard"
-        btnDashboard.Size = New Size(210, 45)
+        btnDashboard.Size = New Size(168, 36)
         btnDashboard.TabIndex = 1
         btnDashboard.Text = "Dashboard"
         btnDashboard.UseVisualStyleBackColor = False
@@ -112,9 +112,10 @@ Partial Class FormDataPeminjam
         lblLibrarySystem.AutoSize = True
         lblLibrarySystem.Font = New Font("Segoe UI", 14F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         lblLibrarySystem.ForeColor = Color.White
-        lblLibrarySystem.Location = New Point(0, 52)
+        lblLibrarySystem.Location = New Point(0, 42)
+        lblLibrarySystem.Margin = New Padding(2, 0, 2, 0)
         lblLibrarySystem.Name = "lblLibrarySystem"
-        lblLibrarySystem.Size = New Size(246, 38)
+        lblLibrarySystem.Size = New Size(211, 32)
         lblLibrarySystem.TabIndex = 0
         lblLibrarySystem.Text = "LIBRARY SYSTEM"
         ' 
@@ -123,24 +124,26 @@ Partial Class FormDataPeminjam
         lblJudulPeminjam.AutoSize = True
         lblJudulPeminjam.Font = New Font("Segoe UI", 20F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         lblJudulPeminjam.ForeColor = Color.FromArgb(CByte(49), CByte(84), CByte(119))
-        lblJudulPeminjam.Location = New Point(280, 21)
+        lblJudulPeminjam.Location = New Point(224, 17)
+        lblJudulPeminjam.Margin = New Padding(2, 0, 2, 0)
         lblJudulPeminjam.Name = "lblJudulPeminjam"
-        lblJudulPeminjam.Size = New Size(323, 54)
+        lblJudulPeminjam.Size = New Size(271, 46)
         lblJudulPeminjam.TabIndex = 3
         lblJudulPeminjam.Text = "Data Peminjam "
         ' 
-        ' Button1
+        ' btnTmbhUpPeminjam
         ' 
-        Button1.BackColor = Color.FromArgb(CByte(49), CByte(84), CByte(119))
-        Button1.FlatStyle = FlatStyle.Flat
-        Button1.Font = New Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Button1.ForeColor = Color.White
-        Button1.Location = New Point(986, 35)
-        Button1.Name = "Button1"
-        Button1.Size = New Size(180, 40)
-        Button1.TabIndex = 4
-        Button1.Text = "+ Tambah Peminjam"
-        Button1.UseVisualStyleBackColor = False
+        btnTmbhUpPeminjam.BackColor = Color.FromArgb(CByte(49), CByte(84), CByte(119))
+        btnTmbhUpPeminjam.FlatStyle = FlatStyle.Flat
+        btnTmbhUpPeminjam.Font = New Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnTmbhUpPeminjam.ForeColor = Color.White
+        btnTmbhUpPeminjam.Location = New Point(745, 30)
+        btnTmbhUpPeminjam.Margin = New Padding(2)
+        btnTmbhUpPeminjam.Name = "btnTmbhUpPeminjam"
+        btnTmbhUpPeminjam.Size = New Size(183, 32)
+        btnTmbhUpPeminjam.TabIndex = 4
+        btnTmbhUpPeminjam.Text = "Tambah/Update"
+        btnTmbhUpPeminjam.UseVisualStyleBackColor = False
         ' 
         ' dgvDataPeminjam
         ' 
@@ -148,65 +151,39 @@ Partial Class FormDataPeminjam
         dgvDataPeminjam.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
         dgvDataPeminjam.ColumnHeadersHeight = 40
         dgvDataPeminjam.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing
-        dgvDataPeminjam.Columns.AddRange(New DataGridViewColumn() {NamaPeminjam, NoTelepon, Alamat, JenisKelamin, ProgramStudi, Aksi})
-        dgvDataPeminjam.Location = New Point(280, 100)
+        dgvDataPeminjam.Location = New Point(224, 80)
+        dgvDataPeminjam.Margin = New Padding(2)
         dgvDataPeminjam.Name = "dgvDataPeminjam"
         dgvDataPeminjam.RowHeadersWidth = 62
-        dgvDataPeminjam.Size = New Size(880, 540)
+        dgvDataPeminjam.Size = New Size(704, 432)
         dgvDataPeminjam.TabIndex = 5
         ' 
-        ' NamaPeminjam
+        ' btnDeletePeminjam
         ' 
-        NamaPeminjam.HeaderText = "Nama Peminjam"
-        NamaPeminjam.MinimumWidth = 8
-        NamaPeminjam.Name = "NamaPeminjam"
-        NamaPeminjam.ReadOnly = True
-        ' 
-        ' NoTelepon
-        ' 
-        NoTelepon.HeaderText = "No.Telepon"
-        NoTelepon.MinimumWidth = 8
-        NoTelepon.Name = "NoTelepon"
-        NoTelepon.ReadOnly = True
-        ' 
-        ' Alamat
-        ' 
-        Alamat.HeaderText = "Alamat"
-        Alamat.MinimumWidth = 8
-        Alamat.Name = "Alamat"
-        Alamat.ReadOnly = True
-        ' 
-        ' JenisKelamin
-        ' 
-        JenisKelamin.HeaderText = "Jenis Kelamin"
-        JenisKelamin.MinimumWidth = 8
-        JenisKelamin.Name = "JenisKelamin"
-        JenisKelamin.ReadOnly = True
-        ' 
-        ' ProgramStudi
-        ' 
-        ProgramStudi.HeaderText = "Program Studi"
-        ProgramStudi.MinimumWidth = 8
-        ProgramStudi.Name = "ProgramStudi"
-        ProgramStudi.ReadOnly = True
-        ' 
-        ' Aksi
-        ' 
-        Aksi.HeaderText = "Aksi"
-        Aksi.MinimumWidth = 8
-        Aksi.Name = "Aksi"
-        Aksi.ReadOnly = True
+        btnDeletePeminjam.BackColor = Color.FromArgb(CByte(49), CByte(84), CByte(119))
+        btnDeletePeminjam.FlatStyle = FlatStyle.Flat
+        btnDeletePeminjam.Font = New Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnDeletePeminjam.ForeColor = Color.White
+        btnDeletePeminjam.Location = New Point(541, 30)
+        btnDeletePeminjam.Margin = New Padding(2)
+        btnDeletePeminjam.Name = "btnDeletePeminjam"
+        btnDeletePeminjam.Size = New Size(183, 32)
+        btnDeletePeminjam.TabIndex = 6
+        btnDeletePeminjam.Text = "Delete"
+        btnDeletePeminjam.UseVisualStyleBackColor = False
         ' 
         ' FormDataPeminjam
         ' 
-        AutoScaleDimensions = New SizeF(10F, 25F)
+        AutoScaleDimensions = New SizeF(8F, 20F)
         AutoScaleMode = AutoScaleMode.Font
         BackColor = Color.FromArgb(CByte(255), CByte(249), CByte(251))
-        ClientSize = New Size(1178, 644)
+        ClientSize = New Size(942, 515)
+        Controls.Add(btnDeletePeminjam)
         Controls.Add(dgvDataPeminjam)
-        Controls.Add(Button1)
+        Controls.Add(btnTmbhUpPeminjam)
         Controls.Add(lblJudulPeminjam)
         Controls.Add(PanelSidebar)
+        Margin = New Padding(2)
         Name = "FormDataPeminjam"
         StartPosition = FormStartPosition.CenterScreen
         Text = "Form Data Peminjam"
@@ -224,12 +201,7 @@ Partial Class FormDataPeminjam
     Friend WithEvents btnDashboard As Button
     Friend WithEvents lblLibrarySystem As Label
     Friend WithEvents lblJudulPeminjam As Label
-    Friend WithEvents Button1 As Button
+    Friend WithEvents btnTmbhUpPeminjam As Button
     Friend WithEvents dgvDataPeminjam As DataGridView
-    Friend WithEvents NamaPeminjam As DataGridViewTextBoxColumn
-    Friend WithEvents NoTelepon As DataGridViewTextBoxColumn
-    Friend WithEvents Alamat As DataGridViewTextBoxColumn
-    Friend WithEvents JenisKelamin As DataGridViewTextBoxColumn
-    Friend WithEvents ProgramStudi As DataGridViewTextBoxColumn
-    Friend WithEvents Aksi As DataGridViewTextBoxColumn
+    Friend WithEvents btnDeletePeminjam As Button
 End Class
