@@ -3,6 +3,12 @@
 Public Class Form1
     Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         TampilkanData()
+        Aktivitas()
+        dgvAktivitas.ReadOnly = True
+    End Sub
+
+    Private Sub Form1_VisibleChanged(sender As Object, e As EventArgs) Handles Me.VisibleChanged
+        Aktivitas()
     End Sub
 
     Public Sub TampilkanData()
@@ -26,8 +32,26 @@ Public Class Form1
             Koneksi.TutupKoneksi()
 
         End Try
+    End Sub
 
+    Public Sub Aktivitas()
+        Try
+            Dim conn As MySqlConnection = Koneksi.GetConnection
+            Dim query As String = "SELECT dt.id_peminjaman, a.nama, b.judul, dt.tanggal_peminjaman, dt.tanggal_pengembalian " &
+                                  "FROM detail_transaksi dt " &
+                                  "JOIN anggota a ON dt.id_anggota = a.id_anggota " &
+                                  "JOIN buku b ON dt.id_buku = b.id_buku " &
+                                  "ORDER BY dt.tanggal_peminjaman DESC LIMIT 6"
+            Dim da As New MySqlDataAdapter(query, conn)
+            Dim dt As New DataTable()
+            da.Fill(dt)
+            dgvAktivitas.DataSource = dt
 
+        Catch ex As Exception
+            MessageBox.Show("Gagal menampilkan aktivitas: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        Finally
+            Koneksi.TutupKoneksi()
+        End Try
     End Sub
 
     Private Sub btnDataBuku_Click(sender As Object, e As EventArgs) Handles btnDataBuku.Click
@@ -44,4 +68,6 @@ Public Class Form1
         FormDetailTransaksi.Show()
         Me.Hide()
     End Sub
+
+
 End Class

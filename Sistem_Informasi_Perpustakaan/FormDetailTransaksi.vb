@@ -57,6 +57,7 @@ Public Class FormDetailTransaksi
         showDataTransaksi()
         isiComboBoxNamaPeminjam()
         comboBoxBuku()
+        dgvDetailTransaksi.ReadOnly = True
     End Sub
     Private Sub btnDashboard_Click(sender As Object, e As EventArgs) Handles btnDashboard.Click
         lune = True
