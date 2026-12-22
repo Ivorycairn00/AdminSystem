@@ -129,4 +129,83 @@ Public Class FormDetailTransaksi
             Koneksi.TutupKoneksi()
         End Try
     End Sub
+
+    Private Sub btnDeleteTransakai_Click(sender As Object, e As EventArgs) Handles btnDeleteTransakai.Click
+        If dgvDetailTransaksi.SelectedRows.Count = 0 Then
+            MessageBox.Show("Silakan pilih data transaksi yang ingin dihapus.", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            Return
+        End If
+
+        Dim idPeminjaman As String = Convert.ToString(dgvDetailTransaksi.SelectedRows(0).Cells("id_peminjaman").Value)
+        Dim konfirmasi As DialogResult = MessageBox.Show("Apakah Anda yakin ingin menghapus data transaksi ini?", "Konfirmasi", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
+        If konfirmasi = DialogResult.No Then Return
+
+        Try
+            Dim conn As MySqlConnection = Koneksi.GetConnection()
+            Dim sqlcek As String = "SELECT id_buku FROM detail_transaksi WHERE id_peminjaman = @id_peminjaman"
+            Dim idBuku As Integer
+
+            Using cmdCek As New MySqlCommand(sqlcek, conn)
+                cmdCek.Parameters.AddWithValue("@id_peminjaman", idPeminjaman)
+                idBuku = Convert.ToInt32(cmdCek.ExecuteScalar())
+            End Using
+
+            Dim sqlupdateStok As String = "UPDATE buku SET jumlah_stok = jumlah_stok + 1 WHERE id_buku = @id_buku"
+            Using cmdUpdateStok As New MySqlCommand(sqlupdateStok, conn)
+                cmdUpdateStok.Parameters.AddWithValue("@id_buku", idBuku)
+                cmdUpdateStok.ExecuteNonQuery()
+            End Using
+
+            Dim sqlDelete As String = "DELETE FROM detail_transaksi WHERE id_peminjaman = @id_peminjaman"
+            Using cmdDelete As New MySqlCommand(sqlDelete, conn)
+                cmdDelete.Parameters.AddWithValue("@id_peminjaman", idPeminjaman)
+                cmdDelete.ExecuteNonQuery()
+            End Using
+
+            MessageBox.Show("Data transaksi berhasil dihapus.", "Informasi", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            showDataTransaksi()
+        Catch ex As Exception
+            MessageBox.Show("Terjadi kesalahan: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        Finally
+            Koneksi.TutupKoneksi()
+        End Try
+
+
+
+
+    End Sub
+
+    Private Sub btnUpdateTransaksi_Click(sender As Object, e As EventArgs) Handles btnUpdateTransaksi.Click
+        If dgvDetailTransaksi.SelectedRows.Count = 0 Then
+            MessageBox.Show("Silakan pilih data transaksi yang ingin diperbarui.", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            Return
+        End If
+
+        If cmbNamaPeminjam.SelectedIndex = -1 OrElse cmbPilihBuku.SelectedIndex = -1 Then
+            MessageBox.Show("Silakan pilih nama peminjam dan buku.", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            Return
+        End If
+
+        Dim idPeminjaman As String = Convert.ToString(dgvDetailTransaksi.SelectedRows(0).Cells("id_peminjaman").Value)
+
+        Try
+            Dim conn As MySqlConnection = Koneksi.GetConnection()
+            Dim sql As String = "UPDATE detail_transaksi SET id_anggota=@id_anggota, id_buku=@id_buku, tanggal_peminjaman=@tanggal_pinjam, tanggal_pengembalian=@tanggal_kembali WHERE id_peminjaman=@id_peminjaman"
+
+            Using cmd As New MySqlCommand(sql, conn)
+                cmd.Parameters.AddWithValue("@id_anggota", cmbNamaPeminjam.SelectedValue)
+                cmd.Parameters.AddWithValue("@id_buku", cmbPilihBuku.SelectedValue)
+                cmd.Parameters.AddWithValue("@tanggal_pinjam", dtpTanggalPeminjaman.Value.ToString("yyyy-MM-dd"))
+                cmd.Parameters.AddWithValue("@tanggal_kembali", dtpTanggalPengembalian.Value.ToString("yyyy-MM-dd"))
+                cmd.Parameters.AddWithValue("@id_peminjaman", idPeminjaman)
+                cmd.ExecuteNonQuery()
+            End Using
+            MessageBox.Show("Data transaksi berhasil diperbarui.", "Informasi", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            showDataTransaksi()
+        Catch ex As Exception
+            MessageBox.Show("Terjadi kesalahan: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        Finally
+            Koneksi.TutupKoneksi()
+        End Try
+    End Sub
 End Class

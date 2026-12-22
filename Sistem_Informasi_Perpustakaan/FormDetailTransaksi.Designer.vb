@@ -40,8 +40,9 @@ Partial Class FormDetailTransaksi
         lblTanggalPengembalian = New Label()
         dtpTanggalPengembalian = New DateTimePicker()
         btnSimpanPeminjaman = New Button()
-        btnReset = New Button()
+        btnUpdateTransaksi = New Button()
         dgvDetailTransaksi = New DataGridView()
+        btnDeleteTransakai = New Button()
         PanelSidebar.SuspendLayout()
         CType(dgvDetailTransaksi, ComponentModel.ISupportInitialize).BeginInit()
         SuspendLayout()
@@ -267,19 +268,19 @@ Partial Class FormDetailTransaksi
         btnSimpanPeminjaman.Text = "Simpan Peminjaman"
         btnSimpanPeminjaman.UseVisualStyleBackColor = True
         ' 
-        ' btnReset
+        ' btnUpdateTransaksi
         ' 
-        btnReset.BackColor = Color.FromArgb(CByte(243), CByte(198), CByte(216))
-        btnReset.FlatStyle = FlatStyle.Flat
-        btnReset.Font = New Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        btnReset.ForeColor = Color.FromArgb(CByte(49), CByte(84), CByte(119))
-        btnReset.Location = New Point(442, 450)
-        btnReset.Margin = New Padding(2)
-        btnReset.Name = "btnReset"
-        btnReset.Size = New Size(144, 36)
-        btnReset.TabIndex = 17
-        btnReset.Text = " Update"
-        btnReset.UseVisualStyleBackColor = False
+        btnUpdateTransaksi.BackColor = Color.FromArgb(CByte(243), CByte(198), CByte(216))
+        btnUpdateTransaksi.FlatStyle = FlatStyle.Flat
+        btnUpdateTransaksi.Font = New Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnUpdateTransaksi.ForeColor = Color.FromArgb(CByte(49), CByte(84), CByte(119))
+        btnUpdateTransaksi.Location = New Point(442, 450)
+        btnUpdateTransaksi.Margin = New Padding(2)
+        btnUpdateTransaksi.Name = "btnUpdateTransaksi"
+        btnUpdateTransaksi.Size = New Size(144, 36)
+        btnUpdateTransaksi.TabIndex = 17
+        btnUpdateTransaksi.Text = " Update"
+        btnUpdateTransaksi.UseVisualStyleBackColor = False
         ' 
         ' dgvDetailTransaksi
         ' 
@@ -293,13 +294,28 @@ Partial Class FormDetailTransaksi
         dgvDetailTransaksi.Size = New Size(727, 360)
         dgvDetailTransaksi.TabIndex = 18
         ' 
+        ' btnDeleteTransakai
+        ' 
+        btnDeleteTransakai.BackColor = Color.FromArgb(CByte(243), CByte(198), CByte(216))
+        btnDeleteTransakai.FlatStyle = FlatStyle.Flat
+        btnDeleteTransakai.Font = New Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnDeleteTransakai.ForeColor = Color.FromArgb(CByte(49), CByte(84), CByte(119))
+        btnDeleteTransakai.Location = New Point(605, 450)
+        btnDeleteTransakai.Margin = New Padding(2)
+        btnDeleteTransakai.Name = "btnDeleteTransakai"
+        btnDeleteTransakai.Size = New Size(144, 36)
+        btnDeleteTransakai.TabIndex = 19
+        btnDeleteTransakai.Text = " Delete"
+        btnDeleteTransakai.UseVisualStyleBackColor = False
+        ' 
         ' FormDetailTransaksi
         ' 
         AutoScaleDimensions = New SizeF(8F, 20F)
         AutoScaleMode = AutoScaleMode.Font
         ClientSize = New Size(1231, 565)
+        Controls.Add(btnDeleteTransakai)
         Controls.Add(dgvDetailTransaksi)
-        Controls.Add(btnReset)
+        Controls.Add(btnUpdateTransaksi)
         Controls.Add(btnSimpanPeminjaman)
         Controls.Add(dtpTanggalPengembalian)
         Controls.Add(lblTanggalPengembalian)
@@ -343,6 +359,7 @@ Partial Class FormDetailTransaksi
     Friend WithEvents lblTanggalPengembalian As Label
     Friend WithEvents dtpTanggalPengembalian As DateTimePicker
     Friend WithEvents btnSimpanPeminjaman As Button
-    Friend WithEvents btnReset As Button
+    Friend WithEvents btnUpdateTransaksi As Button
     Friend WithEvents dgvDetailTransaksi As DataGridView
+    Friend WithEvents btnDeleteTransakai As Button
 End Class
