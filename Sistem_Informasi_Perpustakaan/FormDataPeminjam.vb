@@ -61,10 +61,17 @@ Public Class FormDataPeminjam
                 Dim nama = Convert.ToString(row.Cells("nama").Value)
                 Dim alamat = Convert.ToString(row.Cells("alamat").Value)
                 Dim no_telpon = Convert.ToString(row.Cells("no_telpon").Value)
+
                 If String.IsNullOrWhiteSpace(nama) OrElse String.IsNullOrWhiteSpace(alamat) OrElse String.IsNullOrWhiteSpace(no_telpon) Then
                     MessageBox.Show("Semua kolom harus diisi.", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning)
                     Return
                 End If
+
+                If no_telpon.Length < 10 Then
+                    MessageBox.Show("Nomor telepon harus memiliki minimal 10 digit.", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                    Return
+                End If
+
                 Dim sql As String
                 If String.IsNullOrWhiteSpace(id_anggota) Then
                     sql = "INSERT INTO anggota (nama, alamat, no_telpon) VALUES (@nama, @alamat, @no_telpon)"
