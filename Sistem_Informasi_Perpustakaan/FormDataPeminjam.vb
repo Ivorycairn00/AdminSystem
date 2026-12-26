@@ -119,6 +119,12 @@ Public Class FormDataPeminjam
                 End Using
                 MessageBox.Show("Data berhasil dihapus.", "Informasi", MessageBoxButtons.OK, MessageBoxIcon.Information)
                 showdataPeminjam()
+            Catch ex As MySqlException
+                If ex.Number = 1451 Then
+                    MessageBox.Show("Anggota tidak dapat dihapus karena masih memiliki riwayat transaksi di detail_transaksi.", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                Else
+                    MessageBox.Show("Gagal menghapus data: " & ex.Message)
+                End If
             Catch ex As Exception
                 MessageBox.Show("Gagal menghapus data: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
             Finally
