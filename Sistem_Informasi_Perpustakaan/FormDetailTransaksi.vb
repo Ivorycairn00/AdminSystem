@@ -6,7 +6,10 @@ Public Class FormDetailTransaksi
     Private Sub showDataTransaksi()
         Try
             Dim conn As MySqlConnection = Koneksi.GetConnection
-            Dim query As String = "SELECT * FROM detail_transaksi"
+            Dim query As String = "SELECT dt.id_peminjaman, a.nama, b.judul, dt.tanggal_peminjaman, dt.tanggal_pengembalian " &
+                                  "FROM detail_transaksi dt " &
+                                  "JOIN anggota a ON dt.id_anggota = a.id_anggota " &
+                                  "JOIN buku b ON dt.id_buku = b.id_buku"
             Dim cmd As New MySqlCommand(query, conn)
             Dim adapter As New MySqlDataAdapter(cmd)
             Dim table As New DataTable()
